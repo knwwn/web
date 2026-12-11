@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Understory</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <section id="view-home" class="view">
+    <div class="card center">
+      <h1>Understory</h1>
+      <p class="muted">A small, quiet place for your own notes.</p>
+      <div class="row">
+        <button id="home-login">Log in</button>
+        <button id="home-signup" class="primary">Sign up</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-auth" class="view hidden">
+    <div class="card center">
+      <h2 id="auth-title">Log in</h2>
+      <form id="auth-form">
+        <label>Username
+          <input type="text" id="auth-username" autocomplete="username" required minlength="3" maxlength="20" />
+        </label>
+        <label>Password
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="8" />
+        </label>
+        <p id="auth-error" class="error hidden"></p>
+        <button type="submit" class="primary full">Continue</button>
+      </form>
+      <p class="muted small">
+        <span id="auth-switch-text">Don't have an account?</span>
+        <a href="#" id="auth-switch">Sign up</a>
+      </p>
+      <a href="#" id="auth-back" class="muted small">&larr; Back</a>
+    </div>
+  </section>
+
+  <section id="view-app" class="view hidden">
+    <nav class="topnav">
+      <span class="brand">Understory</span>
+      <div class="navlinks">
+        <a href="#" id="nav-messages" class="active">Messages</a>
+        <a href="#" id="nav-profile">Profile</a>
+        <a href="#" id="nav-logout">Log out</a>
+      </div>
+    </nav>
+
+    <main id="panel-messages" class="panel">
+      <form id="message-form" class="row">
+        <input type="text" id="message-input" placeholder="Write something..." maxlength="1000" required />
+        <button type="submit" class="primary">Send</button>
+      </form>
+      <ul id="message-list" class="message-list"></ul>
+    </main>
+
+    <main id="panel-profile" class="panel hidden">
+      <div class="profile-header">
+        <button id="pfp-button" class="pfp-wrap" title="Change profile picture">
+          <img id="pfp-img" alt="Profile picture" />
+          <span class="pfp-overlay">Change</span>
+        </button>
+        <input type="file" id="pfp-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+        <h2 id="profile-username"></h2>
+      </div>
+
+      <label>Bio
+        <textarea id="bio-input" maxlength="280" rows="4"></textarea>
+      </label>
+      <div class="row">
+        <span id="bio-count" class="muted small">0 / 280</span>
+        <button id="bio-save" class="primary">Save bio</button>
+      </div>
+      <p id="profile-status" class="muted small hidden"></p>
+    </main>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
