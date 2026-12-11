@@ -1,0 +1,40 @@
+<article class="post-card" data-post-id="<%= post.id %>">
+  <div class="post-avatar" style="--hue: <%= avatarHue(post.username) %>" aria-hidden="true">
+    <%= post.username.charAt(0).toUpperCase() %>
+  </div>
+
+  <div class="post-body">
+    <div class="post-head">
+      <span class="post-author">@<%= post.username %></span>
+      <span class="post-dot">&middot;</span>
+      <span class="post-time"><%= timeAgo(post.created_at) %></span>
+      <% if (currentUser && currentUser.id === post.user_id) { %>
+        <form action="/posts/<%= post.id %>/delete" method="POST" class="inline-form post-delete">
+          <button type="submit" class="link-btn post-delete-btn" aria-label="Delete post">&times;</button>
+        </form>
+      <% } %>
+    </div>
+
+    <p class="post-content"><%= post.content %></p>
+
+    <div class="post-actions">
+      <% if (currentUser) { %>
+        <form action="/posts/<%= post.id %>/like" method="POST" class="inline-form like-form">
+          <button type="submit" class="like-btn <%= post.liked_by_viewer ? 'liked' : '' %>" aria-pressed="<%= post.liked_by_viewer ? 'true' : 'false' %>">
+            <svg class="like-icon" width="18" height="18" viewBox="0 0 24 24" fill="<%= post.liked_by_viewer ? 'currentColor' : 'none' %>" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 20.5s-7.5-4.6-10-9.3C.4 7.8 2 4.5 5.3 4c2.1-.3 4 .8 6.7 3.5C14.7 4.8 16.6 3.7 18.7 4c3.3.5 4.9 3.8 3.3 7.2-2.5 4.7-10 9.3-10 9.3Z"/>
+            </svg>
+            <span class="like-count"><%= post.like_count %></span>
+          </button>
+        </form>
+      <% } else { %>
+        <span class="like-btn like-static">
+          <svg class="like-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 20.5s-7.5-4.6-10-9.3C.4 7.8 2 4.5 5.3 4c2.1-.3 4 .8 6.7 3.5C14.7 4.8 16.6 3.7 18.7 4c3.3.5 4.9 3.8 3.3 7.2-2.5 4.7-10 9.3-10 9.3Z"/>
+          </svg>
+          <span class="like-count"><%= post.like_count %></span>
+        </span>
+      <% } %>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<main>
+  <section class="feed-section">
+    <div class="container feed-wrap">
+      <p class="eyebrow">The feed</p>
+      <h1>What's growing today</h1>
+
+      <%- include('partials/flash') %>
+
+      <% if (currentUser) { %>
+        <form action="/posts" method="POST" class="composer">
+          <div class="post-avatar" style="--hue: <%= avatarHue(currentUser.username) %>" aria-hidden="true">
+            <%= currentUser.username.charAt(0).toUpperCase() %>
+          </div>
+          <div class="composer-main">
+            <textarea
+              name="content"
+              id="composer-input"
+              rows="2"
+              maxlength="280"
+              placeholder="Say something to the understory..."
+              required
+            ></textarea>
+            <div class="composer-row">
+              <span class="composer-count" id="composer-count">280</span>
+              <button type="submit" class="btn btn-primary composer-submit">Post</button>
+            </div>
+          </div>
+        </form>
+      <% } else { %>
+        <div class="composer composer-locked">
+          <p>
+            <a href="/login">Log in</a> or <a href="/register">create an account</a> to post.
+          </p>
+        </div>
+      <% } %>
+
+      <div class="feed-list">
+        <% if (posts.length === 0) { %>
+          <p class="feed-empty">Nothing here yet — be the first to post.</p>
+        <% } %>
+        <% posts.forEach(function(post) { %>
+          <%- include('partials/post', { post: post }) %>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

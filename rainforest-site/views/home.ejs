@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Welcome to the understory</p>
+        <h1>Quiet thoughts,<br>grown in the shade.</h1>
+        <p class="lede">A small corner of the web — post what's on your mind, see what others are growing, and keep it dark, calm, and clutter-free.</p>
+        <div class="cta-row">
+          <% if (currentUser) { %>
+            <a href="/feed" class="btn btn-primary">Go to the feed</a>
+          <% } else { %>
+            <a href="/register" class="btn btn-primary">Create an account</a>
+            <a href="/login" class="btn btn-ghost">Log in</a>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="mist mist-1"></div>
+        <div class="mist mist-2"></div>
+        <svg viewBox="0 0 200 220" class="leaf-art">
+          <path d="M100 10c45 25 70 70 70 110 0 45-35 80-70 90-35-10-70-45-70-90 0-40 25-85 70-110Z" />
+          <path d="M100 25v175M100 70c-20 12-32 28-36 45M100 70c20 12 32 28 36 45M100 115c-24 10-38 25-42 42M100 115c24 10 38 25 42 42" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon">🌿</span>
+          <h3>Simple by design</h3>
+          <p>No clutter, no noise — just a feed, and nothing it doesn't need.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">🌑</span>
+          <h3>Dark canopy theme</h3>
+          <p>Deep greens and low light, easy on the eyes any hour of the day.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">💬</span>
+          <h3>Actually functional</h3>
+          <p>Real accounts, a live feed, likes that update instantly — no mockups.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container cta-banner-inner">
+      <h2>See what's growing</h2>
+      <p>Head to the <a href="/feed">feed</a> to read the latest, or <a href="/contact">say hello</a> directly.</p>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>
