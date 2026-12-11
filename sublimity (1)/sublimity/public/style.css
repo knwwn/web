@@ -1,0 +1,380 @@
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-glass: rgba(255,255,255,0.72);
+  --text: #1c1c1a;
+  --muted: #74706a;
+  --border: #e6e3dd;
+  --accent: #2b2b28;
+  --accent-text: #fafaf9;
+  --error: #b3392f;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121113;
+    --surface: #1c1b1d;
+    --surface-glass: rgba(28,27,29,0.6);
+    --text: #efeeea;
+    --muted: #9a958c;
+    --border: #322f33;
+    --accent-text: #121113;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .brand, .eyebrow {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.hidden { display: none !important; }
+
+/* .view is just a positioning context now — NOT a flex row. The old version
+   made it display:flex, which put the app shell's nav and <main> panels side
+   by side as flex items instead of stacked top-to-bottom. .view-center opts
+   in to the centered-card layout, used only by the home and auth screens. */
+.view { min-height: 100vh; position: relative; overflow: hidden; }
+
+.view-center { display: flex; }
+
+.center { margin: auto; z-index: 1; }
+
+/* ---------- Aurora background (home + auth) ---------- */
+
+.home-view, #view-auth {
+  background:
+    radial-gradient(900px 600px at 15% 20%, rgba(124,58,237,0.16), transparent 60%),
+    radial-gradient(800px 600px at 85% 15%, rgba(190,18,60,0.12), transparent 55%),
+    radial-gradient(1000px 700px at 50% 100%, rgba(15,118,110,0.14), transparent 60%),
+    var(--bg);
+}
+
+.aurora {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  background:
+    radial-gradient(40% 35% at 20% 30%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(35% 30% at 80% 70%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+  filter: blur(40px);
+  animation: drift 22s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(3%, -4%) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora { animation: none; }
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.card.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 20px 60px -20px rgba(0,0,0,0.25);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 10px;
+  font-style: italic;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: 2.4rem;
+  letter-spacing: -0.01em;
+}
+
+h2 { margin: 0 0 8px; font-weight: 600; }
+h3 { margin: 0 0 4px; font-weight: 600; font-size: 1.05rem; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+
+p { line-height: 1.55; }
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+.row.spread { justify-content: space-between; margin-top: 14px; }
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+
+button.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+button.full { width: 100%; }
+
+form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color 0.12s ease;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+textarea { resize: vertical; }
+
+.error { color: var(--error); font-size: 0.85rem; }
+
+a { color: var(--text); }
+.back-link { display: inline-block; margin-top: 14px; text-decoration: none; }
+
+/* ---------- App shell ---------- */
+
+.topnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.brand { font-weight: 600; font-size: 1.1rem; }
+
+.navlinks { display: flex; gap: 22px; }
+.navlinks a { text-decoration: none; color: var(--muted); font-size: 0.9rem; transition: color 0.12s ease; }
+.navlinks a:hover { color: var(--text); }
+.navlinks a.active { color: var(--accent); font-weight: 600; }
+
+.panel {
+  max-width: 580px;
+  margin: 44px auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.message-list { list-style: none; padding: 0; margin: 22px 0 0; }
+
+.message-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.12s ease;
+}
+
+.message-list li:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+
+.message-list time { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 6px; }
+
+.profile-panel { max-width: 600px; padding: 0 20px; margin-top: 0; }
+
+/* ---------- X-style profile: banner + overlapping avatar ---------- */
+
+.profile-banner {
+  height: 150px;
+  margin: 0 -20px;
+  border-radius: 0 0 0 0;
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 85%, transparent),
+      color-mix(in srgb, var(--accent) 35%, #000 10%));
+}
+
+.profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: -56px;
+  padding: 0 2px;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  border: 4px solid var(--bg);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: var(--border);
+}
+
+.pfp-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 0.65rem;
+  padding: 5px 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.avatar-wrap:hover .pfp-overlay { opacity: 1; }
+
+.outline-btn {
+  margin-bottom: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.outline-btn:hover { border-color: var(--accent); }
+.outline-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+.profile-info { padding: 14px 2px 0; text-align: left; }
+.profile-info h2 { font-size: 1.3rem; }
+
+.bio-display {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
+.bio-display:empty::before,
+.bio-display.empty::before {
+  content: "No bio yet.";
+  color: var(--muted);
+}
+
+.profile-edit {
+  text-align: left;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+/* ---------- Appearance / accent picker ---------- */
+
+.appearance { text-align: left; }
+
+.swatch-row { display: flex; gap: 10px; margin-top: 14px; }
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid var(--border);
+  background: var(--sw);
+  cursor: pointer;
+  position: relative;
+}
+
+.swatch:hover { transform: scale(1.08); }
+
+.swatch.active::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--text);
+}
+
+.custom-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+}
+
+.custom-swatch input[type="color"] {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
