@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sublimity</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="bg-art" aria-hidden="true"></div>
+  <div id="bg-veil" aria-hidden="true"></div>
+
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><path d="M4 8v8M8 5v14M12 9v6M16 4v16M20 8v8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <!-- ===== Log in / Sign up ===== -->
+  <section id="view-auth" class="view auth-view hidden">
+    <div class="auth-wrap">
+      <svg class="ic logo-lg"><use href="#i-star"/></svg>
+      <h1 class="wordmark">Sublimity.</h1>
+      <p class="tagline">a place to belong.</p>
+      <div class="card auth-card">
+        <div class="tabs">
+          <button type="button" id="tab-login" class="tab active">Log in</button>
+          <button type="button" id="tab-signup" class="tab">Sign up</button>
+        </div>
+        <form id="auth-form">
+          <label class="field">
+            <svg class="ic"><use href="#i-user"/></svg>
+            <input type="text" id="auth-username" placeholder="Username" autocomplete="username" required minlength="3" maxlength="20" />
+          </label>
+          <label class="field">
+            <svg class="ic"><use href="#i-lock"/></svg>
+            <input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required minlength="8" />
+            <button type="button" id="pw-toggle" class="icon-btn" aria-label="Show password"><svg class="ic"><use href="#i-eye"/></svg></button>
+          </label>
+          <p id="auth-error" class="error hidden" role="alert"></p>
+          <button type="submit" class="primary full"><span id="auth-submit">Log in</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== App ===== -->
+  <section id="view-app" class="view hidden">
+    <div class="shell">
+      <aside class="side">
+        <div class="brand"><svg class="ic"><use href="#i-star"/></svg><span>Sublimity.</span></div>
+        <nav class="sidenav" aria-label="Main">
+          <button type="button" data-nav="home" class="active"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+          <button type="button" data-nav="messages"><svg class="ic"><use href="#i-feed"/></svg><span>Feed</span></button>
+          <button type="button" data-nav="profile"><svg class="ic"><use href="#i-user"/></svg><span>Profile</span></button>
+          <button type="button" data-nav="settings"><svg class="ic"><use href="#i-gear"/></svg><span>Settings</span></button>
+          <button type="button" id="nav-logout"><svg class="ic"><use href="#i-out"/></svg><span>Log out</span></button>
+        </nav>
+        <button type="button" data-nav="settings" class="bg-card" aria-label="Change your background">
+          <span>A place to belong.</span><svg class="ic"><use href="#i-arrow"/></svg>
+        </button>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <span class="mobile-brand">Sublimity.</span>
+          <nav class="toplinks" aria-label="Sections">
+            <button type="button" data-nav="home" class="active">Home</button>
+            <button type="button" data-nav="messages">Feed</button>
+            <button type="button" data-nav="profile">Profile</button>
+          </nav>
+          <button type="button" data-nav="profile" class="top-avatar" aria-label="Your profile"><img id="top-avatar" alt="" /></button>
+        </header>
+
+        <div class="content">
+          <!-- Home -->
+          <main id="panel-home" class="panel">
+            <div class="home-grid">
+              <div class="home-main">
+                <h1 id="home-greeting" class="hero"></h1>
+                <p class="hero-sub">Welcome back to Sublimity.</p>
+
+                <form id="home-compose-form" class="composer">
+                  <img id="home-compose-avatar" class="avatar" alt="" />
+                  <textarea id="home-compose-input" placeholder="What's on your mind?" maxlength="1000" rows="1" required></textarea>
+                  <span id="home-compose-count" class="count">0 / 1000</span>
+                  <button type="submit" class="primary">Post</button>
+                </form>
+                <p id="home-compose-error" class="error hidden" role="alert"></p>
+
+                <div class="section-head">
+                  <h3>Latest</h3>
+                  <button type="button" data-nav="messages" class="link">View all</button>
+                </div>
+                <ul id="home-feed" class="message-list"></ul>
+              </div>
+
+              <aside class="rail">
+                <section class="card">
+                  <h3>Recent activity</h3>
+                  <ul id="home-recent" class="recent-list"></ul>
+                </section>
+                <section class="card">
+                  <h3>Your space</h3>
+                  <ul class="space-list">
+                    <li class="space-stat"><span>Your notes</span><b id="stat-count">0</b></li>
+                    <li class="space-stat"><span>Notes on Sublimity</span><b id="stat-total">0</b></li>
+                    <li><button type="button" data-nav="profile" class="space-link"><span>Your profile</span><svg class="ic"><use href="#i-arrow"/></svg></button></li>
+                    <li><button type="button" data-nav="settings" class="space-link"><span>Background &amp; style</span><svg class="ic"><use href="#i-arrow"/></svg></button></li>
+                  </ul>
+                </section>
+              </aside>
+            </div>
+          </main>
+
+          <!-- Feed -->
+          <main id="panel-messages" class="panel narrow hidden">
+            <h2 class="page-title">Feed</h2>
+            <p class="muted">Everyone's notes, newest first.</p>
+            <form id="message-form" class="composer">
+              <img id="msg-compose-avatar" class="avatar" alt="" />
+              <input type="text" id="message-input" placeholder="Write something..." maxlength="1000" required />
+              <span id="message-count" class="count">0 / 1000</span>
+              <button type="submit" class="primary">Send</button>
+            </form>
+            <p id="message-error" class="error hidden" role="alert"></p>
+            <ul id="message-list" class="message-list"></ul>
+            <button id="load-more" type="button" class="tool-btn load-more hidden">Load more</button>
+          </main>
+
+          <!-- Profile -->
+          <main id="panel-profile" class="panel narrow hidden">
+            <div class="profile-banner"></div>
+            <div class="profile-top">
+              <button id="pfp-button" class="avatar-wrap" title="Change profile picture" aria-label="Change profile picture">
+                <img id="pfp-img" alt="Profile picture" />
+                <span class="pfp-overlay">Change</span>
+              </button>
+              <input type="file" id="pfp-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+              <button id="edit-toggle" class="tool-btn">Edit profile</button>
+            </div>
+            <div class="profile-info">
+              <h2 id="profile-username"></h2>
+              <p id="profile-joined" class="muted small"></p>
+              <p id="bio-display" class="bio-display"></p>
+            </div>
+            <div id="profile-edit" class="profile-edit hidden">
+              <label>Bio
+                <textarea id="bio-input" maxlength="280" rows="4"></textarea>
+              </label>
+              <div class="row spread">
+                <span id="bio-count" class="muted small">0 / 280</span>
+                <button id="bio-save" class="primary">Save</button>
+              </div>
+              <p id="profile-status" class="muted small hidden"></p>
+            </div>
+          </main>
+
+          <!-- Settings -->
+          <main id="panel-settings" class="panel narrow hidden">
+            <h2 class="page-title">Settings</h2>
+
+            <section class="card">
+              <h3>Background</h3>
+              <p class="muted small">Pick a look or use any image from your device. It's saved in this browser.</p>
+              <div id="bg-grid" class="bg-grid"></div>
+              <div class="bg-tools">
+                <label class="tool-btn">Upload image<input type="file" id="bg-upload" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" /></label>
+                <label class="tool-btn">Custom color<input type="color" id="bg-color" value="#7b705f" /></label>
+                <button type="button" id="bg-reset" class="tool-btn">Reset</button>
+              </div>
+              <div class="sliders">
+                <label>Blur <input type="range" id="bg-blur" min="0" max="24" value="0" /></label>
+                <label>Dim <input type="range" id="bg-dim-range" min="0" max="70" value="0" /></label>
+              </div>
+              <p id="bg-status" class="muted small hidden" role="status"></p>
+            </section>
+
+            <section class="card">
+              <h3>Panel style</h3>
+              <div class="seg">
+                <button type="button" data-glass="light">Light</button>
+                <button type="button" data-glass="dark">Dark</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <h3>Accent color</h3>
+              <div class="swatch-row">
+                <span id="accent-row" class="swatch-row"></span>
+                <input type="color" id="accent-picker" value="#3b4030" aria-label="Custom accent color" />
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
