@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sublimity</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <section id="view-home" class="view view-center home-view">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="card center glass">
+      <p class="eyebrow">a quiet corner of the internet</p>
+      <h1>Sublimity</h1>
+      <p class="muted">A small, considered place for your own notes.</p>
+      <div class="row">
+        <button id="home-login">Log in</button>
+        <button id="home-signup" class="primary">Sign up</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-auth" class="view view-center hidden">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="card center glass">
+      <h2 id="auth-title">Log in</h2>
+      <form id="auth-form">
+        <label>Username
+          <input type="text" id="auth-username" autocomplete="username" required minlength="3" maxlength="20" />
+        </label>
+        <label>Password
+          <input type="password" id="auth-password" autocomplete="current-password" required minlength="8" />
+        </label>
+        <p id="auth-error" class="error hidden"></p>
+        <button type="submit" class="primary full">Continue</button>
+      </form>
+      <p class="muted small">
+        <span id="auth-switch-text">Don't have an account?</span>
+        <a href="#" id="auth-switch">Sign up</a>
+      </p>
+      <a href="#" id="auth-back" class="muted small back-link">&larr; Back</a>
+    </div>
+  </section>
+
+  <section id="view-app" class="view hidden">
+    <div class="aurora app-aurora" aria-hidden="true"></div>
+    <nav class="topnav">
+      <span class="brand">Sublimity</span>
+      <div class="navlinks">
+        <a href="#" id="nav-home" class="active">Home</a>
+        <a href="#" id="nav-messages">Feed</a>
+        <a href="#" id="nav-profile">Profile</a>
+        <a href="#" id="nav-logout">Log out</a>
+      </div>
+    </nav>
+
+    <main id="panel-home" class="panel panel-wide">
+      <p class="eyebrow">welcome back</p>
+      <h1 id="home-greeting" class="home-title"></h1>
+      <p id="home-meta" class="muted small"></p>
+
+      <div class="home-grid">
+        <div class="home-main">
+          <form id="home-compose-form" class="composer">
+            <div class="composer-field">
+              <textarea id="home-compose-input" placeholder="What's on your mind?" maxlength="1000" rows="2" required></textarea>
+              <span id="home-compose-count" class="muted small composer-count">0 / 1000</span>
+            </div>
+            <button type="submit" class="primary">Post</button>
+          </form>
+
+          <div class="stat-row">
+            <div class="stat-card">
+              <span id="stat-count" class="stat-number">0</span>
+              <span class="stat-label">your notes</span>
+            </div>
+            <div class="stat-card">
+              <span id="stat-total" class="stat-number">0</span>
+              <span class="stat-label">notes on Sublimity</span>
+            </div>
+          </div>
+
+          <div class="home-shortcuts">
+            <button id="shortcut-messages" class="shortcut-card">
+              <h3>Feed</h3>
+              <p class="muted small">See what everyone's posting.</p>
+            </button>
+            <button id="shortcut-profile" class="shortcut-card">
+              <h3>Profile</h3>
+              <p class="muted small">Edit your bio and photo.</p>
+            </button>
+          </div>
+        </div>
+
+        <aside class="home-side">
+          <h3 class="side-title">Recent activity</h3>
+          <ul id="home-recent" class="recent-list"></ul>
+        </aside>
+      </div>
+    </main>
+
+    <main id="panel-messages" class="panel hidden">
+      <h2 class="feed-title">Feed</h2>
+      <p class="muted small feed-subtitle">Everyone's notes, newest first.</p>
+      <form id="message-form" class="composer">
+        <div class="composer-field">
+          <input type="text" id="message-input" placeholder="Write something..." maxlength="1000" required />
+          <span id="message-count" class="muted small composer-count">0 / 1000</span>
+        </div>
+        <button type="submit" class="primary">Send</button>
+      </form>
+      <ul id="message-list" class="message-list"></ul>
+    </main>
+
+    <main id="panel-profile" class="panel profile-panel hidden">
+      <div class="profile-banner"></div>
+
+      <div class="profile-top">
+        <button id="pfp-button" class="avatar-wrap" title="Change profile picture">
+          <img id="pfp-img" alt="Profile picture" />
+          <span class="pfp-overlay">Change</span>
+        </button>
+        <input type="file" id="pfp-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+        <button id="edit-toggle" class="outline-btn">Edit profile</button>
+      </div>
+
+      <div class="profile-info">
+        <h2 id="profile-username"></h2>
+        <p id="bio-display" class="bio-display"></p>
+      </div>
+
+      <div id="profile-edit" class="profile-edit hidden">
+        <label>Bio
+          <textarea id="bio-input" maxlength="280" rows="4"></textarea>
+        </label>
+        <div class="row spread">
+          <span id="bio-count" class="muted small">0 / 280</span>
+          <button id="bio-save" class="primary">Save</button>
+        </div>
+        <p id="profile-status" class="muted small hidden"></p>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="appearance">
+        <h3>Appearance</h3>
+        <p class="muted small">Pick an accent color — it's saved to this browser and used everywhere.</p>
+        <div class="swatch-row">
+          <button class="swatch" data-color="#2b2b28" style="--sw:#2b2b28" title="Ink"></button>
+          <button class="swatch" data-color="#7c3aed" style="--sw:#7c3aed" title="Violet"></button>
+          <button class="swatch" data-color="#0f766e" style="--sw:#0f766e" title="Teal"></button>
+          <button class="swatch" data-color="#b45309" style="--sw:#b45309" title="Amber"></button>
+          <button class="swatch" data-color="#be123c" style="--sw:#be123c" title="Rose"></button>
+          <label class="swatch custom-swatch" title="Custom color">
+            <input type="color" id="accent-picker" value="#2b2b28" />
+          </label>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
