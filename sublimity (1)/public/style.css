@@ -18,9 +18,9 @@
 :root[data-glass="dark"] {
   --text: #ece9df;
   --muted: #9a998d;
-  --bg-page: #15160f;
-  --bg-card: #1e1f17;
-  --bg-card-soft: #24251c;
+  --bg-page: #121212;
+  --bg-card: #1c1c1c;
+  --bg-card-soft: #232323;
   --line: rgba(255, 255, 255, 0.09);
   --accent: #f3f1e8;
   --accent-text: #15160f;
