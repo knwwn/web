@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<main>
+  <section class="profile-section">
+    <div class="container profile-wrap">
+      <%- include('partials/flash') %>
+
+      <div class="profile-card">
+        <div class="avatar" aria-hidden="true"><%= currentUser.username.charAt(0).toUpperCase() %></div>
+        <div class="profile-meta">
+          <h1><%= currentUser.username %></h1>
+          <p class="profile-email"><%= currentUser.email %></p>
+          <p class="profile-joined">
+            Member since
+            <%= new Date(currentUser.created_at + 'Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+          </p>
+        </div>
+      </div>
+
+      <form action="/profile" method="POST" class="form profile-form">
+        <label for="bio">Bio</label>
+        <textarea id="bio" name="bio" rows="5" maxlength="500" placeholder="Tell us a little about yourself..."><%= currentUser.bio || '' %></textarea>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </form>
+
+      <form action="/logout" method="POST" class="logout-form">
+        <button type="submit" class="link-btn">Log out</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>

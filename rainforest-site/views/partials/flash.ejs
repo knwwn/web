@@ -1,0 +1,6 @@
+<% if (typeof flashError !== 'undefined' && flashError) { %>
+  <div class="flash flash-error" role="alert"><%= flashError %></div>
+<% } %>
+<% if (typeof flashSuccess !== 'undefined' && flashSuccess) { %>
+  <div class="flash flash-success" role="status"><%= flashSuccess %></div>
+<% } %>

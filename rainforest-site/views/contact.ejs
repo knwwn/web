@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<main>
+  <section class="contact-section">
+    <div class="container contact-wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h1>Send a message</h1>
+      <p class="lede">Questions, feedback, or just saying hello — this goes straight into the inbox.</p>
+      <%- include('partials/flash') %>
+      <form action="/contact" method="POST" class="form" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required maxlength="100" placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required maxlength="2000" placeholder="What's on your mind?"></textarea>
+
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>
